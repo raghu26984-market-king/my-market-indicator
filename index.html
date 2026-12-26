@@ -143,7 +143,7 @@ body{min-height:100vh}
        <p class="sub" style="line-height:1.7">Connect this dashboard to the secure backend. Broker credentials stay on the server and are not stored in this page.</p>
        <div class="field" style="margin:10px 0">
          <label for="backendUrl">Backend API URL</label>
-         <input id="backendUrl" type="url" value="http://localhost:8080" placeholder="http://localhost:8080" autocomplete="off">
+         <input id="backendUrl" type="url" value="https://market-indicator-backend.onrender.com" placeholder="https://market-indicator-backend.onrender.com" autocomplete="off">
        </div>
        <div class="form-grid" style="margin:10px 0">
          <div class="field">
@@ -543,7 +543,7 @@ updateClock();setInterval(updateClock,1000);calculate();
   const cleanUrl = v => (v || '').trim().replace(/\/+$/, '');
 
   function getBackendUrl() {
-    return cleanUrl(localStorage.getItem(STORAGE_KEY) || byId('backendUrl')?.value || 'http://localhost:8080');
+    return cleanUrl(localStorage.getItem(STORAGE_KEY) || byId('backendUrl')?.value || 'https://market-indicator-backend.onrender.com');
   }
 
   function setBackendUrl(v) {
@@ -625,7 +625,7 @@ updateClock();setInterval(updateClock,1000);calculate();
   }
 
   async function testConnection() {
-    const base = setBackendUrl(byId('backendUrl')?.value || 'http://localhost:8080');
+    const base = setBackendUrl(byId('backendUrl')?.value || 'https://market-indicator-backend.onrender.com');
     if (!base) throw new Error('Enter the Backend API URL first.');
 
     setStatus('Testing…', 'Waiting…', 'Checking ' + base + '/health');
@@ -660,7 +660,7 @@ updateClock();setInterval(updateClock,1000);calculate();
 
   document.addEventListener('DOMContentLoaded', () => {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (byId('backendUrl')) byId('backendUrl').value = saved || 'http://localhost:8080';
+    if (byId('backendUrl')) byId('backendUrl').value = saved || 'https://market-indicator-backend.onrender.com';
 
     byId('testConnectionBtn')?.addEventListener('click', async () => {
       try {
